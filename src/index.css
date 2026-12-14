@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-deep-space: #080611;
+    --bg-midnight: #100B21;
+    --accent-nebula: #9671C7;
+    --accent-galaxy: #4169E1;
+    --accent-stardust: #E8C6F5;
+    --text-moonlight: #FFFFFF;
+    --text-lavender: #C9BDD9;
+  }
+
+  html {
+    background-color: #080611;
+    color: #FFFFFF;
+    font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle cosmic starfield texture */
+@keyframes cosmicDrift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, 8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cosmic-starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.55) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 28% 72%, rgba(232, 198, 245, 0.45) 100%, transparent),
+    radial-gradient(1px 1px at 46% 32%, rgba(255, 255, 255, 0.4) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 67% 84%, rgba(150, 113, 199, 0.55) 100%, transparent),
+    radial-gradient(1px 1px at 81% 24%, rgba(255, 255, 255, 0.5) 100%, transparent),
+    radial-gradient(1px 1px at 92% 61%, rgba(65, 105, 225, 0.55) 100%, transparent),
+    radial-gradient(1px 1px at 18% 89%, rgba(255, 255, 255, 0.35) 100%, transparent),
+    radial-gradient(1.5px 1.5px at 58% 12%, rgba(232, 198, 245, 0.4) 100%, transparent);
+  background-size: 420px 420px;
+  animation: cosmicDrift 28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmic-starfield {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

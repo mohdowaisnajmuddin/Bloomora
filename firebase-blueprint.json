@@ -1,0 +1,479 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and optional saved shipping preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "shippingAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "postalCode": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "country": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified administrator role assignment record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "admin"]
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "grantedBy", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Bloomora single-product catalog record including verified specs and seasonal campaigns.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "price": {
+          "type": "number"
+        },
+        "soloPriceCents": {
+          "type": "integer"
+        },
+        "duoPriceCents": {
+          "type": "integer"
+        },
+        "trioPriceCents": {
+          "type": "integer"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD"]
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "preLaunch": {
+          "type": "boolean"
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 2500
+        },
+        "images": {
+          "type": "array"
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "powerSource": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "dimensions": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "weight": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "cableLength": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "christmasCampaign": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "newYearCampaign": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "valentinesCampaign": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "subtitle",
+        "sku",
+        "price",
+        "currency",
+        "available",
+        "preLaunch",
+        "shortDescription",
+        "fullDescription",
+        "images",
+        "updatedAt"
+      ]
+    },
+    "WaitlistEntry": {
+      "title": "WaitlistEntry",
+      "description": "Pre-launch email waitlist registration keyed by SHA-256 email hash to prevent duplicates.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "emailHash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "consentAccepted": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["homepage", "product_page", "cart", "footer"]
+        },
+        "occasionInterest": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "status": {
+          "type": "string",
+          "enum": ["subscribed", "notified"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "emailHash", "consentAccepted", "source", "status", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Manual CJdropshipping fulfillment order record managed by verified administrators.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "customerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "shippingAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "shippingCity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "shippingState": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "shippingPostalCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 24
+        },
+        "shippingCountry": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "productSku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "productTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "quantity": {
+          "type": "integer"
+        },
+        "unitPrice": {
+          "type": "number"
+        },
+        "sellingTotal": {
+          "type": "number"
+        },
+        "supplierCost": {
+          "type": "number"
+        },
+        "shippingCharge": {
+          "type": "number"
+        },
+        "cjOrderId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "trackingNumber": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "shippingCarrier": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": [
+            "Pending",
+            "Confirmed",
+            "Submitted to Supplier",
+            "Processing",
+            "Shipped",
+            "Delivered",
+            "Cancelled",
+            "Refunded"
+          ]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pending", "Paid", "Refunded", "Failed"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerUid",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "shippingCity",
+        "shippingState",
+        "shippingPostalCode",
+        "shippingCountry",
+        "productSku",
+        "productTitle",
+        "quantity",
+        "unitPrice",
+        "sellingTotal",
+        "supplierCost",
+        "shippingCharge",
+        "orderStatus",
+        "paymentStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storewide pre-launch configuration, social links, and seasonal announcements.",
+      "type": "object",
+      "properties": {
+        "preLaunchMode": {
+          "type": "boolean"
+        },
+        "productAvailable": {
+          "type": "boolean"
+        },
+        "checkoutEnabled": {
+          "type": "boolean"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD"]
+        },
+        "announcementText": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 180
+        },
+        "seasonalHeadline": {
+          "type": "string",
+          "maxLength": 180
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "shippingNotice": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "pinterestUrl": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "preLaunchMode",
+        "productAvailable",
+        "checkoutEnabled",
+        "currency",
+        "announcementText",
+        "contactEmail",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Verified customer profiles isolated to the owner and admins."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry for role-based access control."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Bloomora product catalog documents publicly readable and admin-writable."
+    },
+    "/waitlist/{waitlistId}": {
+      "schema": { "$ref": "#/entities/WaitlistEntry" },
+      "description": "Pre-launch waitlist entries keyed by SHA-256 email hash; write-once public create, admin-only read."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Manual CJdropshipping orders managed by admins and readable by the owning verified customer."
+    },
+    "/storeSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global storefront settings readable publicly and writable by admins."
+    }
+  }
+}

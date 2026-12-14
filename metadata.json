@@ -1,0 +1,6 @@
+{
+  "name": "Bloomora",
+  "description": "Transform ordinary nights into extraordinary moments with Bloomora GalaxyGlow, a compact USB galaxy starry sky LED projector.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
